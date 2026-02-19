@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Our Products</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Inter; }
+    body {  background-color: #fff;
+  color: #111;  }
+  html,body{
+    overflow-x:hidden;
+}
+
+    .container { max-width: 1100px; margin: auto; }
+    /* Top Banner */
+.top-banner {
+  background-color: #F3F5F7;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.top-banner img.ticket-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.top-banner a {
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.top-banner a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #111;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #555;
+}
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-icons .icon {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+.toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+    h1 { text-align: center; margin-bottom: 25px; font-size: 32px; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 10px rgba(146, 133, 133, 0.822);
+    }
+
+    .img-box {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .info {
+      padding: 15px;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 10px;
+      text-align: center;
+      background: #111;
+      color: #fff;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover { background: #333; }
+    .footer {
+    background: #000;
+    color: #fff;
+    padding: 40px 70px 30px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 25px;
+}
+
+.logo {
+    font-size: 26px;
+    margin: 0;
+}
+.logo a{
+  text-decoration: none;
+  color:#000;
+}
+.tagline {
+    color: #bbb;
+    font-size: 14px;
+}
+
+.footer-right a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 25px;
+}
+
+.footer-links a {
+    color: #dadada;
+    margin-left: 20px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.footer-icons img {
+    width: 24px;
+    height:24px;
+    margin-left: 12px;
+    cursor: pointer;
+}
+
+
+
+/* ===== Navbar Responsive ===== */
+@media (max-width:992px){
+  .navbar{
+      padding:18px 30px;
+  }
+  .nav-links{
+      gap:18px;
+  }
+}
+@media (max-width: 768px) {
+  .toggle {
+    display: block;   /* ☰ show */
+  }
+
+  .nav-links {
+    display: none;    /* pehle hidden */
+    flex-direction: column;
+    width: 100%;
+    background: #fff;
+    position: absolute;
+    top: 110px;
+    left: 0;
+    text-align: center;
+    z-index: 1000;
+  }
+
+  .nav-links.show {
+    display: flex;    /* click pe show */
+  }
+
+  .nav-links li {
+    padding: 15px 0;
+  }
+}
+
+/* ===== Page Heading ===== */
+@media(max-width:600px){
+  h1{
+      font-size:26px;
+      margin-top:10px;
+  }
+}
+
+/* ===== Product Grid Responsive ===== */
+@media(max-width:768px){
+  .container{
+      max-width:95%;
+  }
+  .product-grid{
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:15px;
+  }
+  .img-box{
+      height:210px;
+  }
+}
+
+@media(max-width:480px){
+  .product-grid{
+      grid-template-columns:1fr;
+  }
+  .img-box{
+      height:auto;
+  }
+  .product-card{
+      width:100%;
+  }
+}
+
+/* ===== Footer Responsive ===== */
+@media(max-width:900px){
+  .footer-top,.footer-bottom{
+      flex-direction:column;
+      text-align:center;
+      gap:18px;
+  }
+  .footer-right a,.footer-links a{
+      margin-left:10px;
+  }
+}
+
+@media(max-width:600px){
+  .footer{
+      padding:35px 25px;
+  }
+  .footer-icons img{
+      margin-left:10px;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+    <!-- Top Banner -->
+  <div class="top-banner">
+    <img src="image/ticket-percent.svg" alt="ticket icon" class="ticket-icon">
+    <span>30% off storewide — Limited time! <a href="shop.html">Shop Now →</a></span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo"><a href="index.html"></a>3legant.</div>
+    <ul class="nav-links"id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="product.html">Product</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-icons">
+      <img src="image/search 02.png" alt="search" class="icon">
+      <img src="image/user-circle.png" alt="user" class="icon">
+      <img src="image/shopping bag.png" alt="cart" class="icon">
+    </div>
+
+     <button class="toggle" id="toggle">☰</button>
+  </nav>
+
+
+  <div class="container">
+    <h1>Our Products</h1>
+
+    <div class="product-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=60" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Elegant Sofa</div>
+          <div class="price">₹1299</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/lamp.jpg" alt="Lamp">
+        </div>
+        <div class="info">
+          <div class="title"> Table Lamp</div>
+          <div class="price">₹2399</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/wall-clock.jpg" alt="Wall Clock">
+        </div>
+        <div class="info">
+          <div class="title">Vintage Wall Clock</div>
+          <div class="price">₹999</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=60" alt="Table">
+        </div>
+        <div class="info">
+          <div class="title">Rattan Wall Painting</div>
+          <div class="price">₹3499</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/clock.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Wall Clock</div>
+          <div class="price">₹1399</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/flower-vase.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Elegant Ceramic Vase</div>
+          <div class="price">₹999</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/gardening.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Gardening Tools</div>
+          <div class="price">₹899</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/book-shelf.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Book Shelf</div>
+          <div class="price">₹1699</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/bedroom.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Elegant Side Table</div>
+          <div class="price">₹699</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/basket.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Wooden Basket</div>
+          <div class="price">₹499</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 11-->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/candles.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Candles</div>
+          <div class="price">₹299</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 12 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/light.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Side Lamp</div>
+          <div class="price">₹1199</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 13-->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/mirror.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Elegant Mirror</div>
+          <div class="price">₹1099</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 14 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/outdoor-decor.jpg" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Outdoor Lamp</div>
+          <div class="price">₹1299</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 15 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/photo-frame.jfif" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Photo Frame</div>
+          <div class="price">₹699</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      <!-- Product 16 -->
+      <div class="product-card">
+        <div class="img-box">
+          <img src="image/spritual.jfif" alt="Vase">
+        </div>
+        <div class="info">
+          <div class="title">Spritual Lamp</div>
+          <div class="price">₹799</div>
+          <div class="btn">Add to Cart</div>
+        </div>
+      </div>
+
+      
+
+    </div>
+  </div>
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-left">
+            <h2 class="logo">3legant.</h2>
+            <span class="tagline">Gift & Decoration Store</span>
+        </div>
+
+        <div class="footer-right">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="product.html">Product</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2023 3legant. All rights reserved</p>
+
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+
+        <div class="footer-icons">
+            <img src="image/facebook.png" alt="fb">
+            <img src="image/instagram.png" alt="tw">
+            <img src="image/youtube.png" alt="ig">
+        </div>
+    </div>
+</footer>
+
+
+</body>
+</html>

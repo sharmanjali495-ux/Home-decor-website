@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Contact Us </title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter";
+    }
+
+    body {
+        background-color: #fff;
+         color: #111;
+     
+        
+    }
+
+    /* Top Banner */
+.top-banner {
+  background-color: #F3F5F7;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.top-banner img.ticket-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.top-banner a {
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.top-banner a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  border-bottom: 1px solid #eee;
+  
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #111;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #555;
+}
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-icons .icon {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+ /* Hero Banner */
+    .hero{
+        width: 100%;
+        height: 350px;
+        background: url("image/gardening.jpg")
+        no-repeat center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        padding: 20px;
+    }
+
+    .hero h2{
+        font-size: 48px;
+        text-shadow: 0 3px 5px rgba(0,0,0,0.4);
+    }
+
+    .hero p{
+        margin-top: 10px;
+        font-size: 18px;
+        opacity: 0.9;
+    }
+
+
+    .contact-container {
+        max-width: 1100px;
+        margin: auto;
+            margin-top: 45px;
+    margin-bottom: 45px;
+        background: #fff;
+        border-radius: 20px;
+        padding: 40px;
+        display: flex;
+        border: 1px solid #ccc;
+        gap: 50px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        backdrop-filter: blur(8px);
+    }
+
+    .contact-info {
+        flex: 1;
+    }
+
+    .contact-info h2 {
+        font-size: 34px;
+        margin-bottom: 20px;
+    }
+
+    .contact-info p {
+        line-height: 1.7;
+        margin-bottom: 20px;
+        color: #555;
+    }
+
+    .info-box {
+        margin-bottom: 20px;
+    }
+
+    .info-box span {
+        font-weight: 600;
+        color: #222;
+    }
+
+    .contact-form {
+        flex: 1;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        background: #fafafa;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+        border-color: #111;
+        background: #fff;
+    }
+
+    .contact-form button {
+        width: 100%;
+        padding: 15px;
+        background: #111;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+        transform: scale(1.03);
+        background: #333;
+    }
+    .footer {
+    background: #000;
+    color: #fff;
+    padding: 40px 70px 30px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 25px;
+}
+
+.logo {
+    font-size: 26px;
+    margin: 0;
+}
+.logo a{
+  text-decoration: none;
+  color:#000;
+}
+
+.tagline {
+    color: #bbb;
+    font-size: 14px;
+}
+
+.footer-right a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 25px;
+}
+
+.footer-links a {
+    color: #dadada;
+    margin-left: 20px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.footer-icons img {
+    width: 24px;
+    height:24px;
+    margin-left: 12px;
+    cursor: pointer;
+}
+
+
+html, body{
+    overflow-x:hidden;
+}
+
+/* Navbar Responsive */
+@media(max-width:992px){
+    .navbar{
+        padding:18px 35px;
+    }
+    .nav-links{
+        gap:22px;
+    }
+}
+
+@media (max-width: 768px) {
+  .toggle {
+    display: block;   /* ☰ show */
+  }
+
+  .nav-links {
+    display: none;    /* pehle hidden */
+    flex-direction: column;
+    width: 100%;
+    background: #fff;
+    position: absolute;
+    top: 110px;
+    left: 0;
+    text-align: center;
+    z-index: 1000;
+  }
+
+  .nav-links.show {
+    display: flex;    /* click pe show */
+  }
+
+  .nav-links li {
+    padding: 15px 0;
+  }
+}
+
+/* Hero Section */
+@media(max-width:768px){
+    .hero{
+        height:250px;
+        padding:20px;
+    }
+    .hero h2{
+        font-size:34px;
+    }
+    .hero p{
+        font-size:16px;
+        max-width:430px;
+        margin:auto;
+    }
+}
+@media(max-width:480px){
+    .hero{
+        height:200px;
+    }
+    .hero h2{
+        font-size:26px;
+    }
+}
+
+/* Contact Page */
+@media(max-width:992px){
+    .contact-container{
+        padding:30px;
+        gap:35px;
+    }
+}
+
+@media(max-width:768px){
+    .contact-container{
+        flex-direction:column;
+        text-align:center;
+        padding:30px 25px;
+        width:90%;
+    }
+    .contact-info h2{
+        font-size:28px;
+    }
+    .contact-form{
+        width:100%;
+    }
+}
+
+@media(max-width:480px){
+    .contact-container{
+        padding:22px;
+    }
+    .contact-form input,
+    .contact-form textarea{
+        font-size:14px;
+        padding:12px;
+    }
+    .contact-form button{
+        font-size:16px;
+        padding:12px;
+    }
+}
+
+/* Footer Responsive */
+@media(max-width:900px){
+    .footer-top,
+    .footer-bottom{
+        flex-direction:column;
+        text-align:center;
+        gap:20px;
+    }
+    .footer-right a,
+    .footer-links a{
+        margin-left:15px;
+    }
+}
+
+@media(max-width:600px){
+    .footer{
+        padding:35px 30px;
+    }
+    .footer-right{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+    .footer-links{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+<!-- Top Banner -->
+  <div class="top-banner">
+    <img src="image/ticket-percent.svg" alt="ticket icon" class="ticket-icon">
+    <span>30% off storewide — Limited time! <a href="shop.html">Shop Now →</a></span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo"><a href="index.html"></a>3legant.</div>
+    <ul class="nav-links" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="product.html">Product</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+       
+    </ul>
+    <div class="nav-icons">
+      <img src="image/search 02.png" alt="search" class="icon">
+      <img src="image/user-circle.png" alt="user" class="icon">
+      <img src="image/shopping bag.png" alt="cart" class="icon">
+    </div>
+<button class="toggle" id="toggle">☰</button>
+    
+  </nav>
+  <!-- HERO -->
+<div class="hero">
+    <div>
+        <h2>Get In Touch</h2>
+        <p>We’d love to hear from you! Whether you have questions about décor, custom designs, or anything else.</p>
+    </div>
+</div>
+<div class="contact-container">
+
+    <!-- LEFT SIDE INFO -->
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p>We’d love to hear from you! Whether you have questions about décor, custom designs, or anything else.</p>
+
+        <div class="info-box">
+            <span> Address:</span>
+            <p>123 Home Decor Street, New Delhi, India</p>
+        </div>
+
+        <div class="info-box">
+            <span> Phone:</span>
+            <p>+91 98765 43210</p>
+        </div>
+
+        <div class="info-box">
+            <span> Email:</span>
+            <p>support@3legant.com</p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="contact-form">
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Your Phone">
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+</div>
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-left">
+            <h2 class="logo">3legant.</h2>
+            <span class="tagline">Gift & Decoration Store</span>
+        </div>
+
+        <div class="footer-right">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="product.html">Product</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2023 3legant. All rights reserved</p>
+
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+
+        <div class="footer-icons">
+            <img src="image/facebook.png" alt="fb">
+            <img src="image/instagram.png" alt="tw">
+            <img src="image/youtube.png" alt="ig">
+        </div>
+    </div>
+</footer>
+
+
+</body>
+</html>
